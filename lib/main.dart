@@ -55,27 +55,43 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 
   void _mostrarVentanaAgregar() {
-    showDialog(
+    showModalBottomSheet(
       context: context,
+      isScrollControlled: true, // 🔹 para que el teclado no tape el campo
       builder: (context) {
-        return AlertDialog(
-          title: const Text("Agregar titulo"),
-          content: TextField(
-            controller: _EditTituloLibro,
-            decoration: const InputDecoration(hintText: "Ingresa el titulo"),
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+            left: 16,
+            right: 16,
+            top: 16,
           ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                if (_EditTituloLibro.text.isNotEmpty) {
-                  _agregarNuevoLibro(_EditTituloLibro.text.toString());
-                  //EditTituloLibro.clear();
-                  Navigator.of(context).pop();
-                }
-              },
-              child: const Text("Agregar"),
-            ),
-          ],
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                "Agregar título",
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              TextFormField(
+                controller: _EditTituloLibro,
+                decoration: const InputDecoration(
+                  labelText: "Título del libro",
+                ),
+              ),
+              const SizedBox(height: 10),
+              ElevatedButton(
+                onPressed: () {
+                  if (_EditTituloLibro.text.isNotEmpty) {
+                    _agregarNuevoLibro(_EditTituloLibro.text.toString());
+                    _EditTituloLibro.clear(); // limpiar para el siguiente
+                    Navigator.of(context).pop();
+                  }
+                },
+                child: const Text("Guardar"),
+              ),
+            ],
+          ),
         );
       },
     );
